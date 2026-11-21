@@ -1,0 +1,9 @@
+{
+  "name": "udruga-ra-osijek",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "dev": "node src/preview.mjs"
+  }
+}
