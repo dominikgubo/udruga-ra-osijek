@@ -1,6 +1,10 @@
 export const photos = {
   hero: { file: 'jutro-uz-rijeku', alt: 'Tri osobe meditiraju na obali rijeke pri izlasku sunca', width: 1440, height: 960 },
   gathering: { file: 'susret', alt: 'Prijatelji razgovaraju uz čaj za stolom u vrtu' },
+  association: { file: 'ra-1', alt: 'Govornica se obraća okupljenima na susretu Udruge RA', width: 1100, height: 735 },
+  audience: { file: 'ra-2', alt: 'Pogled iz publike prema govornici na susretu Udruge RA', width: 1100, height: 735 },
+  walkingPoster: { file: 'ra-3-hodanje', extension: 'png', alt: 'Plakat Udruge RA za školu nordijskog hodanja', width: 1536, height: 960 },
+  yogaPoster: { file: 'ra-4-joga', alt: 'Plakat Udruge RA za radionicu joge', width: 1254, height: 1254 },
   meditation: { file: 'meditacija', alt: 'Žena sjedi u meditaciji kraj prozora obasjanog suncem' },
   painting: { file: 'slikanje', alt: 'Ruke slikaju ružičaste cvjetove akvarelom' },
   community: { file: 'zajednistvo', alt: 'Dvije osobe šetaju livadom uz rijeku' },
@@ -18,8 +22,28 @@ export const contacts = {
   viber: '',
 };
 
-// Primjer unosa nalazi se u demoEvents. publishedAt je datum objave.
-export const events = [];
+export const events = [
+  {
+    slug: 'skola-nordijskog-hodanja',
+    title: 'Škola nordijskog hodanja',
+    photo: 'walkingPoster',
+    poster: true,
+    schedule: '20. i 21. studenoga u 13:00',
+    publishedAt: '2026-11-21',
+    location: 'Hipodrom, Osijek',
+    excerpt: 'Dva termina škole nordijskog hodanja na osječkom hipodromu.',
+  },
+  {
+    slug: 'radionica-joge',
+    title: 'Radionica joge',
+    photo: 'yogaPoster',
+    poster: true,
+    schedule: '19. studenoga u 16:30',
+    publishedAt: '2026-11-21',
+    location: 'Vijenac Ivana Meštrovića 26f',
+    excerpt: 'Radionica joge u organizaciji Udruge RA.',
+  },
+];
 
 export const demoEvents = [
   {

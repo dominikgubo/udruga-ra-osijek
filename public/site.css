@@ -245,6 +245,9 @@ p { margin: 0; }
 .card__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .card:focus-within { outline: 2px solid var(--plum); outline-offset: 3px; }
 .card:is(:hover, :focus-within) img { transform: scale(1.04); }
+.card__image--poster { aspect-ratio: 1; background: #f5e8ec; }
+.card__image--poster img { object-fit: contain; }
+.card:is(:hover, :focus-within) .card__image--poster img { transform: none; }
 .card__body { flex: 1; display: flex; flex-direction: column; align-items: start; gap: .55rem; padding: 1.22rem 1.3rem 1rem; }
 .card__body h3 { text-wrap: initial; }
 .card__body p { line-height: 1.55; }
@@ -323,12 +326,15 @@ p { margin: 0; }
 .detail .lead { margin-top: 1rem; }
 .detail__photo { grid-row: 1; aspect-ratio: 1.38; overflow: hidden; border-radius: var(--radius) 24% var(--radius) var(--radius); box-shadow: var(--shadow); }
 .detail__photo img { width: 100%; height: 100%; object-fit: cover; }
+.detail__photo--poster { aspect-ratio: auto; border-radius: var(--radius); }
+.detail__photo--poster img { height: auto; }
 .detail__section { margin-block: 1.6rem; }
 .detail__section h2 { font-size: clamp(1.95rem, 4vw, 2.7rem); margin-bottom: .55rem; }
 .event-label--inline { position: static; display: inline-block; margin-bottom: .75rem; }
 .event-facts { display: flex; flex-wrap: wrap; gap: .65rem 1.55rem; padding: .95rem 1.1rem; margin-top: 1rem; border-radius: .85rem; background: var(--cream); }
 .event-facts dt { font-size: .875rem; font-weight: 700; color: var(--plum); }
 .event-facts dd { color: var(--ink); }
+.event-facts + .button { margin-top: 1.35rem; }
 
 .footer { padding-top: 2.85rem; background: #f0e2e8; color: var(--text); }
 .footer__grid { display: grid; gap: 1.8rem; padding-bottom: 2rem; }

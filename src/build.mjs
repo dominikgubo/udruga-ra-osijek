@@ -2,7 +2,7 @@ import { access, cp, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/pr
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { about, demoEvents, events, meditations, photos, workshops } from './content.mjs';
-import { button, card, escape, eventState, eventTime, eyebrow, image, layout, lotus, pageIntro } from './templates.mjs';
+import { button, card, escape, eventAttributes, eventState, eventTime, eyebrow, image, layout, lotus, pageIntro } from './templates.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const output = resolve(root, 'dist');
@@ -23,9 +23,11 @@ function validateSlugs(items) {
 
 for (const items of [currentEvents, meditations, workshops]) validateSlugs(items);
 for (const event of currentEvents) {
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(event.startsAt) ||
-      !Number.isFinite(Date.parse(event.startsAt)) ||
-      !/^\d{4}-\d{2}-\d{2}$/.test(event.publishedAt) ||
+  const validSchedule = event.startsAt
+    ? /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(event.startsAt) &&
+      Number.isFinite(Date.parse(event.startsAt))
+    : typeof event.schedule === 'string' && event.schedule.trim().length > 0;
+  if (!validSchedule || !/^\d{4}-\d{2}-\d{2}$/.test(event.publishedAt) ||
       !Number.isFinite(Date.parse(event.publishedAt))) {
     throw new Error(`Provjerite datum za događaj „${event.title}”.`);
   }
@@ -72,7 +74,7 @@ function home() {
   </section>
   <section class="section section--cream">
     <div class="wrap split split--about">
-      <div class="split__media" data-reveal><figure>${image('gathering')}</figure></div>
+      <div class="split__media" data-reveal><figure>${image('association')}</figure></div>
       <div data-reveal>
         ${eyebrow('O udruzi')}
         <h2>Više od udruge.<br><em>Zajednica koja povezuje.</em></h2>
@@ -112,9 +114,9 @@ function home() {
       <div class="section-heading centered" data-reveal>${eyebrow('Galerija')}<h2>Trenuci koje stvaramo zajedno.</h2></div>
       <figure>
         <div class="gallery">
-          ${['community', 'painting', 'yoga', 'travel'].map((photo) => `<div data-reveal>${image(photo)}</div>`).join('')}
+          ${['audience', 'painting', 'yoga', 'travel'].map((photo) => `<div data-reveal>${image(photo)}</div>`).join('')}
         </div>
-        <figcaption class="gallery-caption">Ilustrativne fotografije aktivnosti</figcaption>
+        <figcaption class="gallery-caption">Fotografija sa susreta Udruge RA i ilustrativne fotografije aktivnosti</figcaption>
       </figure>
     </div>
   </section>
@@ -122,16 +124,25 @@ function home() {
 }
 
 function eventsPage() {
-  const upcoming = currentEvents.filter((item) => Date.parse(item.startsAt) >= now)
+  const dated = currentEvents.filter((item) => item.startsAt);
+  const announcements = currentEvents.filter((item) => !item.startsAt)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const upcoming = dated.filter((item) => Date.parse(item.startsAt) >= now)
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
-  const past = currentEvents.filter((item) => Date.parse(item.startsAt) < now)
+  const past = dated.filter((item) => Date.parse(item.startsAt) < now)
     .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
   return `${pageIntro({ title: 'Događaji', description: 'Prati naša događanja, susrete i aktivnosti.', photo: 'gathering' })}
-    <div class="wrap section event-list" data-event-list>
+    <div class="wrap section event-list"${dated.length ? ' data-event-list' : ''}>
       ${demo ? demoNote : ''}
-      <nav class="section-nav" aria-label="Pregled događaja">
+      ${dated.length ? `<nav class="section-nav" aria-label="Pregled događaja">
         ${button('Nadolazeći', '#nadolazeci', 'outline')}${button('Prošli', '#prosli', 'outline')}
-      </nav>
+        ${announcements.length ? button('Najave', '#najave', 'outline') : ''}
+      </nav>` : ''}
+      ${announcements.length ? `<section id="najave" class="event-group" aria-labelledby="najave-naslov">
+        <h2 id="najave-naslov">Najave događaja</h2>
+        <div class="card-grid">${announcements.map((item) => eventCard(item, 'Saznaj više', false)).join('')}</div>
+      </section>` : ''}
+      ${dated.length ? `
       <section id="nadolazeci" class="event-group" aria-labelledby="nadolazeci-naslov">
         <h2 id="nadolazeci-naslov">Nadolazeći događaji</h2>
         <div class="card-grid" data-event-group="upcoming">${upcoming.map((item) => eventCard(item, 'Saznaj više', false)).join('')}</div>
@@ -141,7 +152,7 @@ function eventsPage() {
         <h2 id="prosli-naslov">Prošli događaji</h2>
         <div class="card-grid" data-event-group="past">${past.map((item) => eventCard(item, 'Saznaj više', false)).join('')}</div>
         <p class="empty-state" ${past.length ? 'hidden' : ''}>Ovdje će se pojaviti događaji nakon održavanja.</p>
-      </section>
+      </section>` : ''}
     </div>`;
 }
 
@@ -183,8 +194,7 @@ function aboutPage() {
     <section class="section wrap" id="zajednistvo">
       <div class="split split--story">
         <div class="split__media" data-reveal>
-          <figure>${image('gathering')}</figure>
-          <p class="gallery-caption">Ilustrativna fotografija · mjesto za fotografiju članova</p>
+          <figure>${image('association')}</figure>
         </div>
         <div class="about-story">${about.map((item) => `<section data-reveal><h2>${escape(item.title)}</h2><p>${escape(item.text)}</p></section>`).join('')}</div>
       </div>
@@ -197,22 +207,22 @@ function detail(item, { section, name, practiceTitle, event = false }) {
     <a class="detail__back" href="${section}">${name}</a>
     <div class="detail__grid">
       <div class="detail__copy">
-        ${event ? `<span class="event-label event-label--inline" data-event-start="${escape(item.startsAt)}" data-demo="${demo}"><span data-event-label>${eventState(item, demo, now)}</span></span>` : ''}
+        ${event ? `<span class="event-label event-label--inline"${eventAttributes(item, demo)}><span data-event-label>${eventState(item, demo, now)}</span></span>` : ''}
         <h1>${escape(item.title)}</h1>
         <p class="lead">${escape(item.excerpt)}</p>
         ${event ? `<dl class="event-facts">
           <div><dt>Datum i vrijeme</dt><dd>${eventTime(item, true)}</dd></div>
           <div><dt>Lokacija</dt><dd>${escape(item.location)}</dd></div>
         </dl>${demo ? '<p class="demo-note">Ova je objava primjer. Termin i lokacija služe za prikaz.</p>' : ''}` : ''}
-        <section class="detail__section">
+        ${item.description ? `<section class="detail__section">
           <h2>${event ? 'O događaju' : 'O aktivnosti'}</h2>
           <p>${escape(item.description)}</p>
-        </section>
+        </section>` : ''}
         ${(event ? item.details : item.practice) ? `<section class="detail__section"><h2>${event ? 'Dodatne informacije' : practiceTitle}</h2>
         <p>${escape(event ? item.details : item.practice)}</p></section>` : ''}
         ${button('Kontaktiraj nas', '#kontakt')}
       </div>
-      <figure class="detail__photo">${image(item.photo, { priority: true })}</figure>
+      <figure class="detail__photo${item.poster ? ' detail__photo--poster' : ''}">${image(item.photo, { priority: true })}</figure>
     </div>
   </article>`;
 }
@@ -241,7 +251,7 @@ for (const item of currentEvents) {
 const publicDir = join(root, 'public');
 const styleFiles = ['site.css', 'fonts.css', 'site.mjs'];
 await Promise.all([
-  ...Object.values(photos).map(({ file }) => access(join(publicDir, 'assets', `${file}.jpg`))),
+  ...Object.values(photos).map(({ file, extension = 'jpg' }) => access(join(publicDir, 'assets', `${file}.${extension}`))),
   ...styleFiles.map((file) => access(join(publicDir, file))),
   access(join(publicDir, 'assets', 'grb-udruge-ra.jpg')),
 ]);

@@ -26,7 +26,7 @@ export function image(key, { priority = false, decorative = false } = {}) {
   const responsive = key === 'hero'
     ? ' srcset="/assets/jutro-uz-rijeku-mala.jpg 750w, /assets/jutro-uz-rijeku.jpg 1440w" sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1250px) 53vw, 670px"'
     : '';
-  return `<img src="/assets/${escape(photo.file)}.jpg"${responsive} alt="${decorative ? '' : escape(photo.alt)}" width="${photo.width ?? 508}" height="${photo.height ?? 337}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img src="/assets/${escape(photo.file)}.${photo.extension ?? 'jpg'}"${responsive} alt="${decorative ? '' : escape(photo.alt)}" width="${photo.width ?? 508}" height="${photo.height ?? 337}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 export function lotus() {
@@ -38,19 +38,27 @@ export function eyebrow(text) {
 }
 
 export function eventTime(event, showTime = false) {
+  if (!event.startsAt) return escape(event.schedule);
   const date = new Date(event.startsAt);
   return `<time datetime="${escape(event.startsAt)}">${dateFormat.format(date)}${showTime ? ` u ${timeFormat.format(date)}` : ''}</time>`;
 }
 
 export function eventState(event, demo, now) {
-  return demo ? 'Primjer događaja' : Date.parse(event.startsAt) >= now ? 'Nadolazeći' : 'Prošli';
+  if (demo) return 'Primjer događaja';
+  if (!event.startsAt) return 'Najava';
+  return Date.parse(event.startsAt) >= now ? 'Nadolazeći' : 'Prošli';
+}
+
+export function eventAttributes(event, demo) {
+  if (!event.startsAt) return '';
+  return ` data-event-start="${escape(event.startsAt)}" data-demo="${demo}"`;
 }
 
 export function card(item, { href, label = 'Saznaj više', event = false, demo = false, now, reveal = true }) {
-  return `<article class="card"${reveal ? ' data-reveal' : ''}${event ? ` data-event-start="${escape(item.startsAt)}" data-demo="${demo}"` : ''}>
-    <figure class="card__image">
+  return `<article class="card"${reveal ? ' data-reveal' : ''}${event ? eventAttributes(item, demo) : ''}>
+    <figure class="card__image${item.poster ? ' card__image--poster' : ''}">
       ${image(item.photo)}
-      ${event ? `<span class="event-label" data-event-label>${eventState(item, demo, now)}</span>` : ''}
+      ${event && (item.startsAt || !item.poster) ? `<span class="event-label" data-event-label>${eventState(item, demo, now)}</span>` : ''}
     </figure>
     <div class="card__body">
       ${event ? `<div class="card__date">${eventTime(item, true)}</div>` : ''}
