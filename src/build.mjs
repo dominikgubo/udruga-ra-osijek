@@ -34,16 +34,20 @@ for (const event of currentEvents) {
 }
 
 const activities = [
-  { title: 'Događaji', photo: 'gathering', excerpt: 'Druženja, susreti i prilike da upoznaš zajednicu.', href: '/dogadaji/' },
-  { title: 'Meditacije', photo: 'meditation', excerpt: 'Vođene prakse, mirniji dah i vrijeme za sebe.', href: '/meditacije/' },
-  { title: 'Radionice', photo: 'painting', excerpt: 'Kreativnost, kretanje i učenje kroz iskustvo.', href: '/radionice/' },
-  { title: 'Zajedništvo', photo: 'community', excerpt: 'Šetnje, izleti i trenuci koje dijelimo jedni s drugima.', href: '/o-nama/#zajednistvo' },
+  { title: 'Događaji', photo: 'audience', excerpt: 'Druženja, susreti i prilike da upoznaš zajednicu.', href: '/dogadaji/' },
+  { title: 'Meditacije', motif: true, excerpt: 'Vođene prakse, mirniji dah i vrijeme za sebe.', href: '/meditacije/' },
+  { title: 'Radionice', photo: 'warmup', excerpt: 'Kreativnost, kretanje i učenje kroz iskustvo.', href: '/radionice/' },
+  { title: 'Zajedništvo', photo: 'walkingGroup', excerpt: 'Šetnje, izleti i trenuci koje dijelimo jedni s drugima.', href: '/o-nama/#zajednistvo' },
 ];
 
 const demoNote = '<p class="demo-note">Primjeri prikazuju kako će izgledati najave. Prvi potvrđeni termini su u pripremi.</p>';
 
 function eventCard(item, label, reveal = true) {
   return card(item, { href: `/dogadaji/${item.slug}/`, label, event: true, demo, now, reveal });
+}
+
+function photoGrid(keys, className) {
+  return `<div class="${className}">${keys.map((photo) => `<div data-reveal>${image(photo)}</div>`).join('')}</div>`;
 }
 
 function joinSection() {
@@ -67,7 +71,7 @@ function home() {
         <div class="button-row">${button('Upoznaj nas', '/o-nama/')}${button('Istraži naše aktivnosti', '#aktivnosti', 'outline')}</div>
       </div>
       <div class="hero__art">
-        <figure class="hero__picture">${image('hero', { priority: true })}</figure>
+        <figure class="hero__picture">${image('walking', { priority: true })}</figure>
         <span class="hero__flower" aria-hidden="true">${lotus()}</span>
       </div>
     </div>
@@ -106,18 +110,13 @@ function home() {
         <p>Od vođene meditacije do nekoliko mirnih udaha, pronađi praksu koja ti odgovara.</p>
         ${button('Istraži meditacije', '/meditacije/')}
       </div>
-      <figure class="meditation-banner__photo" data-reveal>${image('lotus')}</figure>
+      <div class="meditation-banner__motif" data-reveal aria-hidden="true">${lotus()}</div>
     </div>
   </section>
   <section class="section section--cream">
     <div class="wrap">
       <div class="section-heading centered" data-reveal>${eyebrow('Galerija')}<h2>Trenuci koje stvaramo zajedno.</h2></div>
-      <figure>
-        <div class="gallery">
-          ${['audience', 'painting', 'yoga', 'travel'].map((photo) => `<div data-reveal>${image(photo)}</div>`).join('')}
-        </div>
-        <figcaption class="gallery-caption">Fotografija sa susreta Udruge RA i ilustrativne fotografije aktivnosti</figcaption>
-      </figure>
+      ${photoGrid(['audience', 'warmup', 'walkingGroup', 'walkingTrail'], 'gallery')}
     </div>
   </section>
   ${joinSection()}`;
@@ -131,7 +130,7 @@ function eventsPage() {
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
   const past = dated.filter((item) => Date.parse(item.startsAt) < now)
     .sort((a, b) => Date.parse(b.startsAt) - Date.parse(a.startsAt));
-  return `${pageIntro({ title: 'Događaji', description: 'Prati naša događanja, susrete i aktivnosti.', photo: 'gathering' })}
+  return `${pageIntro({ title: 'Događaji', description: 'Prati naša događanja, susrete i aktivnosti.', photo: 'audience' })}
     <div class="wrap section event-list"${dated.length ? ' data-event-list' : ''}>
       ${demo ? demoNote : ''}
       ${dated.length ? `<nav class="section-nav" aria-label="Pregled događaja">
@@ -163,7 +162,6 @@ const collections = [
     title: 'Pronađi svoj unutarnji mir',
     description: 'Istraži različite vrste meditacija i pronađi onu koja ti najviše odgovara.',
     heading: 'Vrste meditacije',
-    photo: 'meditation',
     items: meditations,
     practiceTitle: 'Za početak',
   },
@@ -173,7 +171,7 @@ const collections = [
     title: 'Doživi nešto novo',
     description: 'Aktivnosti koje nas povezuju, inspiriraju i potiču na aktivan život.',
     heading: 'Istraži naše radionice',
-    photo: 'yoga',
+    photo: 'warmup',
     items: workshops,
     practiceTitle: 'Što očekivati na prvom dolasku',
     gridClass: 'card-grid--workshops',
@@ -190,7 +188,7 @@ function collectionPage(collection) {
 }
 
 function aboutPage() {
-  return `${pageIntro({ title: 'Upoznajte Udrugu RA', description: 'Zajednica u nastajanju u Osijeku za osobni rast, druženje i vrijeme provedeno u prirodi.', photo: 'community' })}
+  return `${pageIntro({ title: 'Upoznajte Udrugu RA', description: 'Zajednica u nastajanju u Osijeku za osobni rast, druženje i vrijeme provedeno u prirodi.', photo: 'walkingGroup' })}
     <section class="section wrap" id="zajednistvo">
       <div class="split split--story">
         <div class="split__media" data-reveal>
@@ -203,7 +201,7 @@ function aboutPage() {
 }
 
 function detail(item, { section, name, practiceTitle, event = false }) {
-  return `<article class="wrap detail">
+  return `<article class="wrap detail${item.photo ? '' : ' detail--text'}">
     <a class="detail__back" href="${section}">${name}</a>
     <div class="detail__grid">
       <div class="detail__copy">
@@ -220,10 +218,17 @@ function detail(item, { section, name, practiceTitle, event = false }) {
         </section>` : ''}
         ${(event ? item.details : item.practice) ? `<section class="detail__section"><h2>${event ? 'Dodatne informacije' : practiceTitle}</h2>
         <p>${escape(event ? item.details : item.practice)}</p></section>` : ''}
-        ${button('Kontaktiraj nas', '#kontakt')}
+        <div class="button-row">
+          ${button('Kontaktiraj nas', '#kontakt')}
+          ${item.related ? button(item.related.label, item.related.href, 'outline') : ''}
+        </div>
       </div>
-      <figure class="detail__photo${item.poster ? ' detail__photo--poster' : ''}">${image(item.photo, { priority: true })}</figure>
+      ${item.photo ? `<figure class="detail__photo${item.poster ? ' detail__photo--poster' : ''}">${image(item.photo, { priority: true })}</figure>` : ''}
     </div>
+    ${item.gallery?.length ? `<section class="detail__gallery" id="fotografije">
+      <h2>${escape(item.title)} u fotografijama</h2>
+      ${photoGrid(item.gallery, 'activity-gallery')}
+    </section>` : ''}
   </article>`;
 }
 
@@ -251,7 +256,10 @@ for (const item of currentEvents) {
 const publicDir = join(root, 'public');
 const styleFiles = ['site.css', 'fonts.css', 'site.mjs'];
 await Promise.all([
-  ...Object.values(photos).map(({ file, extension = 'jpg' }) => access(join(publicDir, 'assets', `${file}.${extension}`))),
+  ...Object.values(photos).flatMap(({ file, extension = 'jpg', small }) => {
+    const main = access(join(publicDir, 'assets', `${file}.${extension}`));
+    return small ? [main, access(join(publicDir, 'assets', `${small.file}.jpg`))] : [main];
+  }),
   ...styleFiles.map((file) => access(join(publicDir, file))),
   access(join(publicDir, 'assets', 'grb-udruge-ra.jpg')),
 ]);

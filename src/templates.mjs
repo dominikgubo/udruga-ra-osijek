@@ -23,10 +23,11 @@ export function button(text, href, kind = 'primary') {
 export function image(key, { priority = false, decorative = false } = {}) {
   const photo = photos[key];
   if (!photo) throw new Error(`Nepoznata fotografija: ${key}`);
-  const responsive = key === 'hero'
-    ? ' srcset="/assets/jutro-uz-rijeku-mala.jpg 750w, /assets/jutro-uz-rijeku.jpg 1440w" sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1250px) 53vw, 670px"'
+  const source = `/assets/${escape(photo.file)}.${photo.extension ?? 'jpg'}`;
+  const responsive = photo.small
+    ? ` srcset="/assets/${escape(photo.small.file)}.jpg ${photo.small.width}w, ${source} ${photo.width}w" sizes="(max-width: 740px) calc(100vw - 36px), (max-width: 1250px) 60vw, 800px"`
     : '';
-  return `<img src="/assets/${escape(photo.file)}.${photo.extension ?? 'jpg'}"${responsive} alt="${decorative ? '' : escape(photo.alt)}" width="${photo.width ?? 508}" height="${photo.height ?? 337}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+  return `<img src="${source}"${responsive} alt="${decorative ? '' : escape(photo.alt)}" width="${photo.width}" height="${photo.height}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
 }
 
 export function lotus() {
@@ -55,12 +56,14 @@ export function eventAttributes(event, demo) {
 }
 
 export function card(item, { href, label = 'Saznaj više', event = false, demo = false, now, reveal = true }) {
-  return `<article class="card"${reveal ? ' data-reveal' : ''}${event ? eventAttributes(item, demo) : ''}>
-    <figure class="card__image${item.poster ? ' card__image--poster' : ''}">
-      ${image(item.photo)}
-      ${event && (item.startsAt || !item.poster) ? `<span class="event-label" data-event-label>${eventState(item, demo, now)}</span>` : ''}
-    </figure>
+  const badge = event && (item.startsAt || !item.poster)
+    ? `<span class="event-label${item.photo ? '' : ' event-label--inline'}" data-event-label>${eventState(item, demo, now)}</span>`
+    : '';
+  return `<article class="card${item.photo ? ' card--with-image' : ''}"${reveal ? ' data-reveal' : ''}${event ? eventAttributes(item, demo) : ''}>
+    ${item.photo ? `<figure class="card__image${item.poster ? ' card__image--poster' : ''}">${image(item.photo)}${badge}</figure>` : ''}
+    ${item.motif ? `<div class="card__motif" aria-hidden="true">${lotus()}</div>` : ''}
     <div class="card__body">
+      ${item.photo ? '' : badge}
       ${event ? `<div class="card__date">${eventTime(item, true)}</div>` : ''}
       <h3>${escape(item.title)}</h3>
       <p>${escape(item.excerpt)}</p>
@@ -139,13 +142,13 @@ function footer() {
 
 export function pageIntro({ title, description, photo, label }) {
   return `<section class="page-intro">
-    <div class="wrap page-intro__grid">
+    <div class="wrap page-intro__grid${photo ? '' : ' page-intro__grid--text'}">
       <div class="page-intro__copy">
         ${label ? eyebrow(label) : ''}
         <h1>${escape(title)}</h1>
         <p class="lead">${escape(description)}</p>
       </div>
-      <figure class="page-intro__image">${image(photo, { priority: true })}</figure>
+      ${photo ? `<figure class="page-intro__image">${image(photo, { priority: true })}</figure>` : ''}
     </div>
   </section>`;
 }

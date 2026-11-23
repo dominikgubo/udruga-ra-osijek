@@ -62,9 +62,7 @@ p { margin: 0; }
 .section-heading.centered { text-align: center; }
 .centered .eyebrow { justify-content: center; }
 .section-heading--row { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; }
-.demo-note, .gallery-caption { color: var(--text); font-size: .875rem; }
-.demo-note { margin-top: .8rem; }
-.gallery-caption { margin-top: .75rem; }
+.demo-note { margin-top: .8rem; color: var(--text); font-size: .875rem; }
 
 .button {
   display: inline-flex;
@@ -225,7 +223,7 @@ p { margin: 0; }
 .split { display: grid; gap: 2rem; align-items: center; }
 .split__media figure { min-height: 0; aspect-ratio: 1.48; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .split__media img { width: 100%; height: 100%; object-fit: cover; }
-.split p:not(.eyebrow, .gallery-caption) { max-width: 33rem; margin-block: 1rem 1.5rem; }
+.split p:not(.eyebrow) { max-width: 33rem; margin-block: 1rem 1.5rem; }
 .split--about .split__media figure { border-top-left-radius: 22%; }
 
 .activities { background: linear-gradient(140deg, #f7eedf, #f4e3e7); }
@@ -248,7 +246,16 @@ p { margin: 0; }
 .card__image--poster { aspect-ratio: 1; background: #f5e8ec; }
 .card__image--poster img { object-fit: contain; }
 .card:is(:hover, :focus-within) .card__image--poster img { transform: none; }
+.card__motif {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.67;
+  background: radial-gradient(ellipse at 50% 30%, #fff8f1, #eddee9);
+  color: var(--plum);
+}
+.card__motif .lotus { transform: scale(1.55); }
 .card__body { flex: 1; display: flex; flex-direction: column; align-items: start; gap: .55rem; padding: 1.22rem 1.3rem 1rem; }
+.card:not(.card--with-image):not(:has(.card__motif)) .card__body { padding-top: 1.65rem; }
 .card__body h3 { text-wrap: initial; }
 .card__body p { line-height: 1.55; }
 .card__date { color: var(--accent-ink); font-size: .875rem; font-weight: 700; }
@@ -283,14 +290,25 @@ p { margin: 0; }
 .meditation-banner__grid { display: grid; align-items: center; gap: 2rem; padding-block: clamp(3.3rem, 7vw, 6.25rem); }
 .meditation-banner h2 em { display: block; }
 .meditation-banner p:not(.eyebrow) { max-width: 31rem; margin-block: 1rem 1.35rem; }
-.meditation-banner__photo { aspect-ratio: 1.42; overflow: hidden; border-radius: 40% 40% var(--radius) var(--radius); box-shadow: var(--shadow); }
-.meditation-banner__photo img { width: 100%; height: 100%; object-fit: cover; }
+.meditation-banner__motif {
+  display: grid;
+  place-items: center;
+  min-height: clamp(8.5rem, 25vw, 18rem);
+  border: 1px solid #bc95ae;
+  border-radius: 48% 48% var(--radius) var(--radius);
+  background: radial-gradient(ellipse at 50% 55%, #faeef0, #ecdaea);
+  color: var(--plum);
+}
+.meditation-banner__motif .lotus { transform: scale(2.6); }
 .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-.gallery div { min-height: 0; aspect-ratio: 1; overflow: hidden; border-radius: .85rem; }
+.gallery div, .activity-gallery div { min-height: 0; overflow: hidden; border-radius: .85rem; }
+.gallery div { aspect-ratio: 1; }
 .gallery div:first-child { grid-column: span 2; aspect-ratio: 1.6; }
 .gallery div:last-child { grid-column: span 2; aspect-ratio: 2; }
-.gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
-.gallery div:hover img { transform: scale(1.04); }
+.gallery img, .activity-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+.gallery div:hover img, .activity-gallery div:hover img { transform: scale(1.04); }
+.activity-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: clamp(.65rem, 2vw, 1.2rem); max-width: 57rem; }
+.activity-gallery img { height: auto; }
 .join-section { background: var(--sand); }
 .join-section__panel {
   display: grid;
@@ -306,6 +324,9 @@ p { margin: 0; }
 
 .page-intro { background: linear-gradient(132deg, var(--cream), #f1e1e9); }
 .page-intro__grid { display: grid; align-items: center; gap: 1.6rem; padding-block: clamp(2.75rem, 6vw, 5.25rem); }
+.page-intro .page-intro__grid--text { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.page-intro__grid--text .eyebrow { justify-content: center; }
+.page-intro__grid--text .lead { margin-inline: auto; }
 .page-intro h1 { text-wrap: initial; }
 .page-intro .lead { margin-top: .95rem; max-width: 32rem; }
 .page-intro__image { aspect-ratio: 1.75; overflow: hidden; border-radius: var(--radius) 30% var(--radius) var(--radius); box-shadow: var(--shadow); }
@@ -320,6 +341,8 @@ p { margin: 0; }
 .about-story h2 { font-size: clamp(2.1rem, 4vw, 3.15rem); }
 
 .detail { padding-block: clamp(2.5rem, 6vw, 5.25rem); }
+.detail--text { max-width: 46rem; }
+.detail--text .detail__grid { grid-template-columns: minmax(0, 1fr); }
 .detail__back { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: 1.2rem; color: var(--plum); font-weight: 700; text-underline-offset: .27rem; }
 .detail__grid { display: grid; align-items: start; gap: 2rem; }
 .detail h1 { font-size: clamp(2.85rem, 6vw, 4.85rem); text-wrap: initial; }
@@ -330,11 +353,13 @@ p { margin: 0; }
 .detail__photo--poster img { height: auto; }
 .detail__section { margin-block: 1.6rem; }
 .detail__section h2 { font-size: clamp(1.95rem, 4vw, 2.7rem); margin-bottom: .55rem; }
+.detail__gallery { margin-top: clamp(2.75rem, 6vw, 5rem); }
+.detail__gallery h2 { margin-bottom: 1.25rem; text-wrap: initial; }
 .event-label--inline { position: static; display: inline-block; margin-bottom: .75rem; }
 .event-facts { display: flex; flex-wrap: wrap; gap: .65rem 1.55rem; padding: .95rem 1.1rem; margin-top: 1rem; border-radius: .85rem; background: var(--cream); }
 .event-facts dt { font-size: .875rem; font-weight: 700; color: var(--plum); }
 .event-facts dd { color: var(--ink); }
-.event-facts + .button { margin-top: 1.35rem; }
+.event-facts + .button-row { margin-top: 1.35rem; }
 
 .footer { padding-top: 2.85rem; background: #f0e2e8; color: var(--text); }
 .footer__grid { display: grid; gap: 1.8rem; padding-bottom: 2rem; }
@@ -378,8 +403,8 @@ p { margin: 0; }
 @media (min-width: 640px) {
   .wrap { width: min(100% - 4.5rem, 78rem); }
   .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-grid--workshops .card:first-child { grid-column: span 2; }
-  .card-grid--workshops .card:first-child .card__image { aspect-ratio: 2.3; }
+  .card-grid--workshops .card--with-image:first-child { grid-column: span 2; }
+  .card-grid--workshops .card--with-image:first-child .card__image { aspect-ratio: 2; }
   .gallery { grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: repeat(2, clamp(8rem, 14vw, 13rem)); gap: .95rem; }
   .gallery div, .gallery div:is(:first-child, :last-child) { grid-column: auto; aspect-ratio: auto; }
   .gallery div:first-child { grid-row: span 2; }
@@ -407,7 +432,9 @@ p { margin: 0; }
   .site-nav ul { gap: 1.75rem; }
   .card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.45rem; }
   .card-grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .card-grid--workshops .card:first-child .card__image { aspect-ratio: auto; flex: 1; }
+  .card-grid--workshops { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .card-grid--workshops .card--with-image:first-child { grid-column: auto; grid-row: span 2; }
+  .card-grid--workshops .card--with-image:first-child .card__image { aspect-ratio: 1.8; }
   .section-heading { margin-bottom: 2.25rem; }
   .hero__picture { aspect-ratio: 1.37; }
   .hero__art::before { inset: .72rem -.66rem -.72rem .66rem; }
@@ -416,5 +443,5 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal-ready:not(:focus-within) { opacity: 1; transform: none; }
-  .card:is(:hover, :focus-within) img, .gallery div:hover img { transform: none; }
+  .card:is(:hover, :focus-within) img, .gallery div:hover img, .activity-gallery div:hover img { transform: none; }
 }
