@@ -4,7 +4,7 @@ export const photos = {
   walkingPoster: { file: 'ra-3-hodanje', extension: 'png', alt: 'Plakat Udruge RA za školu nordijskog hodanja', width: 1536, height: 960 },
   yogaPoster: { file: 'ra-4-joga', alt: 'Plakat Udruge RA za radionicu joge', width: 1254, height: 1254 },
   yogaGroup: { file: 'joga-skupina', alt: 'Sudionici vježbaju jogu na prostirkama u dvorani', width: 900, height: 1200 },
-  yogaPose: { file: 'joga-polozaj', alt: 'Sudionica pokazuje položaj joge s pregibom unatrag na prostirci', width: 900, height: 1200 },
+  yogaPose: { file: 'joga-polozaj-doradena', alt: 'Sudionica pokazuje položaj joge s pregibom unatrag na prostirci', width: 1086, height: 1448 },
   stretching: { file: 'nh-1', alt: 'Sudionici se istežu uz ogradu, a štapovi za hodanje oslonjeni su kraj njih', width: 900, height: 1200 },
   walker: { file: 'nh-2', alt: 'Sudionica nordijskog hodanja na otvorenom', width: 900, height: 1200 },
   warmup: { file: 'nh-3', alt: 'Skupina vježba istezanje uz plavu ogradu blizu vode', width: 1200, height: 900 },
