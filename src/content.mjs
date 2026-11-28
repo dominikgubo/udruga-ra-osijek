@@ -3,6 +3,8 @@ export const photos = {
   audience: { file: 'ra-2', alt: 'Pogled iz publike prema govornici na susretu Udruge RA', width: 1100, height: 735 },
   walkingPoster: { file: 'ra-3-hodanje', extension: 'png', alt: 'Plakat Udruge RA za školu nordijskog hodanja', width: 1536, height: 960 },
   yogaPoster: { file: 'ra-4-joga', alt: 'Plakat Udruge RA za radionicu joge', width: 1254, height: 1254 },
+  yogaGroup: { file: 'joga-skupina', alt: 'Sudionici vježbaju jogu na prostirkama u dvorani', width: 900, height: 1200 },
+  yogaPose: { file: 'joga-polozaj', alt: 'Sudionica pokazuje položaj joge s pregibom unatrag na prostirci', width: 900, height: 1200 },
   stretching: { file: 'nh-1', alt: 'Sudionici se istežu uz ogradu, a štapovi za hodanje oslonjeni su kraj njih', width: 900, height: 1200 },
   walker: { file: 'nh-2', alt: 'Sudionica nordijskog hodanja na otvorenom', width: 900, height: 1200 },
   warmup: { file: 'nh-3', alt: 'Skupina vježba istezanje uz plavu ogradu blizu vode', width: 1200, height: 900 },
@@ -45,6 +47,7 @@ export const events = [
     publishedAt: '2026-11-21',
     location: 'Vijenac Ivana Meštrovića 26f',
     excerpt: 'Radionica joge u organizaciji Udruge RA.',
+    related: { label: 'Fotografije joge', href: '/radionice/joga/#fotografije' },
   },
 ];
 
@@ -149,6 +152,7 @@ export const workshops = [
     excerpt: 'Pokret, dah i ravnoteža u ritmu koji ti odgovara.',
     description: 'Radionica joge može spojiti jednostavne položaje, pozornost na dah i opuštanje na kraju. Pokreti se mogu prilagoditi iskustvu i mogućnostima polaznika.',
     practice: 'Prije dolaska provjeri kojoj je razini namijenjen susret i trebaš li vlastitu prostirku.',
+    gallery: ['yogaGroup', 'yogaPose'],
   },
   {
     slug: 'planinarenje',
