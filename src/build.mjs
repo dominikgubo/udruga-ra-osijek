@@ -113,10 +113,10 @@ function home() {
       <div class="meditation-banner__motif" data-reveal aria-hidden="true">${lotus()}</div>
     </div>
   </section>
-  <section class="section section--cream">
+  <section class="section section--cream" id="galerija">
     <div class="wrap">
       <div class="section-heading centered" data-reveal>${eyebrow('Galerija')}<h2>Trenuci koje stvaramo zajedno.</h2></div>
-      ${photoGrid(['audience', 'warmup', 'walkingGroup', 'walkingTrail'], 'gallery')}
+      ${photoGrid(['audience', 'yogaPose', 'walkingGroup', 'walkingTrail'], 'gallery')}
     </div>
   </section>
   ${joinSection()}`;
