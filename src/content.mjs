@@ -1,4 +1,10 @@
 export const photos = {
+  sharedTrip: { file: 'zajednicki-izlet', extension: 'png', alt: 'Članovi udruge zajedno na izletu', width: 1600, height: 711 },
+  outdoorMeditation: { file: 'meditacija-u-prirodi', extension: 'png', alt: 'Sudionice sjede na travi tijekom izleta', width: 1200, height: 1600 },
+  mineGroup: { file: 'zajednistvo-rudnik', extension: 'png', alt: 'Članovi udruge zajedno u rudniku s rudarskim kacigama', width: 1600, height: 710 },
+  waterfallTrip: { file: 'putovanje-slap', extension: 'png', alt: 'Sudionice izleta fotografiraju se ispred slapa', width: 710, height: 1600 },
+  liveMeditation: { file: 'meditacija-uzivo', extension: 'png', alt: 'Geometrijska ilustracija osobe u položaju za meditaciju', width: 1254, height: 1254 },
+  onlineMeditation: { file: 'meditacija-online', extension: 'png', alt: 'Geometrijska ilustracija osobe koja meditira ispred računala', width: 1536, height: 1024 },
   association: { file: 'ra-1', alt: 'Govornica se obraća okupljenima na susretu Udruge RA', width: 1100, height: 735 },
   audience: { file: 'ra-2', alt: 'Pogled iz publike prema govornici na susretu Udruge RA', width: 1100, height: 735 },
   walkingPoster: { file: 'ra-3-hodanje', extension: 'png', alt: 'Plakat Udruge RA za školu nordijskog hodanja', width: 1536, height: 960 },
@@ -21,9 +27,8 @@ export const photos = {
 
 // Dodajte samo potvrđene podatke. Prazna polja prikazuju status „U pripremi”.
 export const contacts = {
-  gmail: '',
-  facebook: '',
-  viber: '',
+  gmail: 'udrugaraosijek@gmail.com',
+  facebook: 'https://www.facebook.com/share/1EQcKU4sXX/',
 };
 
 export const events = [
@@ -86,46 +91,16 @@ export const demoEvents = [
 
 export const meditations = [
   {
-    slug: 'vodena-meditacija',
-    title: 'Vođena meditacija',
-    excerpt: 'Glas te vodi korak po korak kroz smirivanje i usmjeravanje pažnje.',
-    description: 'U vođenoj meditaciji pratiš jednostavne upute koje te vraćaju na dah, osjete ili sliku koju zamišljaš. Dobar je početak ako prvi put meditiraš ili ti odgovara jasno vodstvo.',
-    practice: 'Sjedni udobno. Dok slušaš upute, slobodno ostavi oči otvorene i pogled usmjeri na mirnu točku ispred sebe.',
+    slug: 'uzivo',
+    title: 'Uživo',
+    excerpt: 'Meditacija uživo.',
+    illustration: 'liveMeditation',
   },
   {
-    slug: 'meditacija-opustanja',
-    title: 'Meditacija opuštanja',
-    excerpt: 'Usmjeri pažnju na tijelo i napravi predah od dnevnog ritma.',
-    description: 'Pažnjom se polako prolazi kroz tijelo, od stopala do lica. Primijeti kako se koji dio tijela osjeća i daj mu vremena da se opusti koliko mu odgovara.',
-    practice: 'Udobno se smjesti i zamijeti mjesta na kojima tijelo dodiruje podlogu. Kreni od osjeta u stopalima.',
-  },
-  {
-    slug: 'mindfulness-meditacija',
-    title: 'Mindfulness meditacija',
-    excerpt: 'Vježbaj primjećivanje misli, zvukova i osjeta u sadašnjem trenutku.',
-    description: 'Mindfulness je vježba svjesne prisutnosti. Primijeti što se događa u tebi i oko tebe, a kada ti pažnja odluta, vrati se odabranom osjetu.',
-    practice: 'Na minutu obrati pažnju na zvukove oko sebe. Poslušaj kako se pojavljuju i nestaju.',
-  },
-  {
-    slug: 'meditacija-disanja',
-    title: 'Meditacija disanja',
-    excerpt: 'Zadrži pažnju na prirodnom ritmu udaha i izdaha.',
-    description: 'U ovoj je meditaciji dah oslonac za pažnju. Prati kako dah dolazi i odlazi u vlastitom ritmu, pa mu se nježno vrati svaki put kada primijetiš da si se zaokupio mislima.',
-    practice: 'Primijeti pokret trbuha ili prsnog koša pri nekoliko prirodnih udaha i izdaha.',
-  },
-  {
-    slug: 'meditacija-za-unutarnji-mir',
-    title: 'Meditacija za unutarnji mir',
-    excerpt: 'Odvoji vrijeme za tišinu i pažnju prema onome što osjećaš.',
-    description: 'Ova meditacija ostavlja prostor da primijetiš svoje raspoloženje i tjelesne osjete. Možeš se vratiti osjećaju oslonca stopala o pod kad god ti zatreba jednostavna točka pažnje.',
-    practice: 'Provedi nekoliko trenutaka u tišini. Zapitaj se kako se sada osjećaš i primijeti odgovor.',
-  },
-  {
-    slug: 'meditacija-za-osobni-razvoj',
-    title: 'Meditacija za osobni razvoj',
-    excerpt: 'Zastani uz pitanje koje ti je važno i poslušaj što se javlja.',
-    description: 'Ova praksa povezuje kratku meditaciju i osobno promišljanje. Možeš početi jednostavnim pitanjem o tome što ti je trenutno važno, a nakon meditacije zapisati misao koju želiš zadržati.',
-    practice: 'Pripremi bilježnicu i nakon nekoliko minuta tišine zapiši što ti je privuklo pažnju.',
+    slug: 'online',
+    title: 'Online',
+    excerpt: 'Meditacija online.',
+    illustration: 'onlineMeditation',
   },
 ];
 
@@ -142,6 +117,7 @@ export const workshops = [
   {
     slug: 'putovanja',
     title: 'Putovanja',
+    photo: 'waterfallTrip',
     excerpt: 'Izleti i otkrivanje mjesta koja vrijedi istražiti zajedno.',
     description: 'Zajednički izlet prilika je da istražiš drugačiji krajolik i provedeš vrijeme u dobrom društvu. Izleti mogu povezati šetnju, razgledavanje i dovoljno vremena za predah.',
     practice: 'Uz najavu izleta potraži mjesto polaska, trajanje, način prijevoza i informacije o prijavi.',

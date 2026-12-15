@@ -347,6 +347,16 @@ p { margin: 0; }
 .detail__grid { display: grid; align-items: start; gap: 2rem; }
 .detail h1 { font-size: clamp(2.85rem, 6vw, 4.85rem); text-wrap: initial; }
 .detail .lead { margin-top: 1rem; }
+.detail--illustrated .detail__grid { align-items: center; }
+.detail--illustrated .button-row { margin-top: 1.4rem; }
+.detail__illustration { width: min(100%, 28rem); justify-self: center; }
+.detail__illustration img {
+  width: 100%;
+  height: auto;
+  max-height: 23rem;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(36%) sepia(13%) saturate(1023%) hue-rotate(260deg) brightness(94%) contrast(88%);
+}
 .detail__photo { grid-row: 1; aspect-ratio: 1.38; overflow: hidden; border-radius: var(--radius) 24% var(--radius) var(--radius); box-shadow: var(--shadow); }
 .detail__photo img { width: 100%; height: 100%; object-fit: cover; }
 .detail__photo--poster { aspect-ratio: auto; border-radius: var(--radius); }
@@ -422,6 +432,11 @@ p { margin: 0; }
   .meditation-banner__grid { grid-template-columns: 1.25fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
   .page-intro__grid { grid-template-columns: 1fr .85fr; gap: 2.5rem; }
   .detail__grid { grid-template-columns: 1fr .85fr; gap: clamp(2rem, 6vw, 5rem); }
+  .detail--illustrated { max-width: 54rem; }
+  .detail--illustrated .detail__grid {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
   .detail__photo { grid-row: auto; }
 }
 

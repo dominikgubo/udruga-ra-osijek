@@ -122,8 +122,6 @@ function contactItem(key, label, value, href) {
 function footer() {
   const gmail = /^[\w.%+-]+@[\w.-]+\.[a-z]{2,}$/i.test(contacts.gmail) ? `mailto:${contacts.gmail}` : '';
   const facebook = /^https:\/\/(?:[a-z]+\.)?facebook\.com\//i.test(contacts.facebook) ? contacts.facebook : '';
-  const viber = /^\+\d{7,15}$/.test(contacts.viber)
-    ? `viber://chat?number=${encodeURIComponent(contacts.viber)}` : '';
   return `<footer class="footer" id="kontakt">
     <div class="wrap">
       <div class="footer__grid">
@@ -132,7 +130,7 @@ function footer() {
         <div><h2>Kontakt</h2><ul class="contact-list">
           ${contactItem('gmail', 'Gmail', contacts.gmail, gmail)}
           ${contactItem('facebook', 'Facebook', '', facebook)}
-          ${contactItem('viber', 'Viber', contacts.viber, viber)}
+          <li><span class="contact-icon">${contactIcons.viber}</span><span>Viber <small>Za članove</small></span></li>
         </ul></div>
       </div>
       <div class="footer__end"><small>© ${new Date().getFullYear()} Udruga RA Osijek</small></div>

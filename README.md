@@ -9,7 +9,7 @@ Pokreni `npm run dev` iz ove mape i otvori adresu koju terminal ispiše. Nakon i
 ## Uređivanje sadržaja
 
 - **Događaji** se uređuju u polju `events` u [src/content.mjs](src/content.mjs). `slug` je jedinstven dio URL-a sastavljen od malih ASCII slova, brojeva i crtica. `startsAt` sadrži datum, vrijeme i pomak vremenske zone, primjerice `2027-01-30T16:00:00+01:00`. Za najave s datumom bez godine upiši prikaz termina u `schedule`. `publishedAt` je datum objave u formatu `GGGG-MM-DD`. Postavi `poster: true` za prikaz cijelog plakata na kartici i stranici događaja.
-- **Predstavljanje udruge** uređuje se u polju `about`. U polju `contacts` upiši službenu e-adresu, cijelu HTTPS poveznicu Facebook stranice i Viber broj s međunarodnim pozivnim brojem, primjerice u formatu `+385…`.
+- **Predstavljanje udruge** uređuje se u polju `about`. U polju `contacts` uređuju se službena e-adresa i cijela HTTPS poveznica Facebook stranice. Viber je u kontaktima označen kao kanal za članove.
 - **Fotografije** su u [public/assets](public/assets). Dodaj JPG i u polju `photos` navedi njegovo ime, opis i dimenzije. Za PNG navedi i `extension: 'png'`. Početna fotografija ima i manju varijantu `nh-6-mala.jpg`. Zajedničke dijelove stranica uređuješ u `src/templates.mjs`, a pojedine sekcije u `src/build.mjs`.
 
 ## Vizualni materijali

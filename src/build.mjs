@@ -35,9 +35,9 @@ for (const event of currentEvents) {
 
 const activities = [
   { title: 'Događaji', photo: 'audience', excerpt: 'Druženja, susreti i prilike da upoznaš zajednicu.', href: '/dogadaji/' },
-  { title: 'Meditacije', motif: true, excerpt: 'Vođene prakse, mirniji dah i vrijeme za sebe.', href: '/meditacije/' },
+  { title: 'Meditacije', photo: 'outdoorMeditation', excerpt: 'Vođene prakse, mirniji dah i vrijeme za sebe.', href: '/meditacije/' },
   { title: 'Radionice', photo: 'warmup', excerpt: 'Kreativnost, kretanje i učenje kroz iskustvo.', href: '/radionice/' },
-  { title: 'Zajedništvo', photo: 'walkingGroup', excerpt: 'Šetnje, izleti i trenuci koje dijelimo jedni s drugima.', href: '/o-nama/#zajednistvo' },
+  { title: 'Zajedništvo', photo: 'mineGroup', excerpt: 'Šetnje, izleti i trenuci koje dijelimo jedni s drugima.', href: '/o-nama/#zajednistvo' },
 ];
 
 const demoNote = '<p class="demo-note">Primjeri prikazuju kako će izgledati najave. Prvi potvrđeni termini su u pripremi.</p>';
@@ -116,7 +116,7 @@ function home() {
   <section class="section section--cream" id="galerija">
     <div class="wrap">
       <div class="section-heading centered" data-reveal>${eyebrow('Galerija')}<h2>Trenuci koje stvaramo zajedno.</h2></div>
-      ${photoGrid(['audience', 'yogaPose', 'walkingGroup', 'walkingTrail'], 'gallery')}
+      ${photoGrid(['audience', 'yogaPose', 'walkingGroup', 'sharedTrip'], 'gallery')}
     </div>
   </section>
   ${joinSection()}`;
@@ -201,7 +201,8 @@ function aboutPage() {
 }
 
 function detail(item, { section, name, practiceTitle, event = false }) {
-  return `<article class="wrap detail${item.photo ? '' : ' detail--text'}">
+  const { illustration, photo } = item;
+  return `<article class="wrap detail${illustration ? ' detail--illustrated' : photo ? '' : ' detail--text'}">
     <a class="detail__back" href="${section}">${name}</a>
     <div class="detail__grid">
       <div class="detail__copy">
@@ -223,7 +224,8 @@ function detail(item, { section, name, practiceTitle, event = false }) {
           ${item.related ? button(item.related.label, item.related.href, 'outline') : ''}
         </div>
       </div>
-      ${item.photo ? `<figure class="detail__photo${item.poster ? ' detail__photo--poster' : ''}">${image(item.photo, { priority: true })}</figure>` : ''}
+      ${photo ? `<figure class="detail__photo${item.poster ? ' detail__photo--poster' : ''}">${image(photo, { priority: true })}</figure>` : ''}
+      ${illustration ? `<figure class="detail__illustration">${image(illustration, { priority: true })}</figure>` : ''}
     </div>
     ${item.gallery?.length ? `<section class="detail__gallery" id="fotografije">
       <h2>${escape(item.title)} u fotografijama</h2>
